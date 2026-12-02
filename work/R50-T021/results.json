@@ -1,0 +1,133 @@
+{
+  "task": "R50-T021",
+  "target": "Dynamic-Programming/FastFibonacciNumber.js",
+  "symbol": "fib (via fastFibonacci)",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "vitest": "vitest/1.2.1 darwin-arm64 node-v26.13.1",
+    "prettier": "3.0.3"
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_supported_input_0",
+      "category": "smallest_supported",
+      "input": 0,
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "repeated_value_boundary_1",
+      "category": "repeated_value_boundary",
+      "input": 1,
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "repeated_value_boundary_2",
+      "category": "repeated_value_boundary",
+      "input": 2,
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_5",
+      "category": "ordinary_input",
+      "input": 5,
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_10",
+      "category": "ordinary_input",
+      "input": 10,
+      "expected": 55,
+      "actual": 55,
+      "passed": true
+    },
+    {
+      "name": "repeated_value_equality_f1_eq_f2",
+      "category": "repeated_value_boundary",
+      "input": [1, 2],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "non_integer_float_throws_type_error",
+      "category": "domain_boundary",
+      "input": 1.5,
+      "expected": "TypeError: Input should be integer",
+      "actual": "TypeError: Input should be integer",
+      "passed": true
+    }
+  ],
+  "mutation_checks": [
+    {
+      "name": "repeated_interleaved_calls_no_state_leakage",
+      "input": [10, 0, 2, 5, 1, 10],
+      "expected": [55, 0, 1, 5, 1, 55],
+      "actual": [55, 0, 1, 5, 1, 55],
+      "passed": true
+    },
+    {
+      "name": "rejected_object_input_unmutated",
+      "input": {
+        "value": 5
+      },
+      "expected": {
+        "threwTypeError": true,
+        "after": {
+          "value": 5
+        }
+      },
+      "actual": {
+        "threwTypeError": true,
+        "after": {
+          "value": 5
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "rejected_array_input_unmutated",
+      "input": [5],
+      "expected": {
+        "threwTypeError": true,
+        "after": [5]
+      },
+      "actual": {
+        "threwTypeError": true,
+        "after": [5]
+      },
+      "passed": true
+    }
+  ],
+  "native_checks": [
+    {
+      "name": "focused_vitest_regression",
+      "command": "npm test -- Dynamic-Programming/tests/FastFibonacciNumber.test.js",
+      "exit_code": 0,
+      "test_files_passed": 1,
+      "tests_passed": 22
+    },
+    {
+      "name": "repository_vitest_suite",
+      "command": "npm test",
+      "exit_code": 0,
+      "test_files_passed": 346,
+      "tests_passed": 11984
+    },
+    {
+      "name": "prettier_check_style",
+      "command": "npm run check-style",
+      "exit_code": 0
+    }
+  ],
+  "overall_passed": true
+}
