@@ -1,0 +1,85 @@
+{
+  "task": "R50-T024",
+  "target": "Maths/ParityOutlier.js",
+  "symbol": "parityOutlier",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "vitest": "vitest/1.2.1 darwin-arm64 node-v26.13.1",
+    "prettier": "3.0.3"
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_valid_empty",
+      "source_line": "Maths/ParityOutlier.js:30 (oddsCount === 0 || evensCount === 0)",
+      "input": [],
+      "expected": null,
+      "actual": null,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "smallest_numeric_outlier_pair",
+      "source_line": "Maths/ParityOutlier.js:33 (oddsCount === 1 ? odd : even)",
+      "input": [1, 2],
+      "expected": 1,
+      "actual": 1,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_jsdoc_example",
+      "source_line": "Maths/ParityOutlier.js:7,19-27,33",
+      "input": [1, 3, 5, 8, 9],
+      "expected": 8,
+      "actual": 8,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "non_integer_rejection",
+      "source_line": "Maths/ParityOutlier.js:15-18 (!Number.isInteger)",
+      "input": [2, 1.5, 4],
+      "expected": null,
+      "actual": null,
+      "input_unmutated": true,
+      "passed": true
+    }
+  ],
+  "seeded_property_check": {
+    "seed": 20260421,
+    "total_cases": 120,
+    "passed_cases": 120,
+    "first_failure": null,
+    "passed": true
+  },
+  "broken_invariant_probe": {
+    "mutation": "replaced `return oddsCount === 1 ? odd : even` with `return even`",
+    "exit_code": 1,
+    "failed_as_expected": true,
+    "passed": true
+  },
+  "native_checks": [
+    {
+      "name": "focused_vitest_regression",
+      "command": "npm test -- Maths/test/ParityOutlier.test.js",
+      "exit_code": 0,
+      "test_files_passed": 1,
+      "tests_passed": 10
+    },
+    {
+      "name": "repository_vitest_suite",
+      "command": "npm test",
+      "exit_code": 0,
+      "test_files_passed": 346,
+      "tests_passed": 11976
+    },
+    {
+      "name": "prettier_check_style",
+      "command": "npm run check-style",
+      "exit_code": 0
+    }
+  ],
+  "overall_passed": true
+}
