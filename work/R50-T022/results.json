@@ -1,0 +1,209 @@
+{
+  "task": "R50-T022",
+  "target": "Bit-Manipulation/IsPowerOfTwo.js",
+  "symbol": "IsPowerOfTwo",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "vitest": "vitest/1.2.1 darwin-arm64 node-v26.13.1",
+    "prettier": "3.0.3"
+  },
+  "boundary_checks": [
+    {
+      "name": "below_positivity_boundary_negative_8",
+      "partition": "valid_boundary_below",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (n > 0)",
+      "input": -8,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_positivity_boundary_negative_1",
+      "partition": "valid_boundary_below",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (n > 0)",
+      "input": -1,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_positivity_boundary_zero",
+      "partition": "valid_boundary_below",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (n > 0)",
+      "input": 0,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_input_1",
+      "partition": "valid_boundary_min",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (n > 0 && (n & (n - 1)) === 0)",
+      "input": 1,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "above_smallest_valid_input_2",
+      "partition": "valid_boundary_above",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (n > 0 && (n & (n - 1)) === 0)",
+      "input": 2,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "above_smallest_valid_input_3",
+      "partition": "valid_boundary_above",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 ((n & (n - 1)) === 0)",
+      "input": 3,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "ordinary_interior_power_4",
+      "partition": "valid_interior",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (n > 0 && (n & (n - 1)) === 0)",
+      "input": 4,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_interior_non_power_5",
+      "partition": "valid_interior",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 ((n & (n - 1)) === 0)",
+      "input": 5,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "ordinary_interior_power_8",
+      "partition": "valid_interior",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:17-22,26 ((n & (n - 1)) === 0)",
+      "input": 8,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_interior_power_1024",
+      "partition": "valid_interior",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (n > 0 && (n & (n - 1)) === 0)",
+      "input": 1024,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_interior_non_power_1025",
+      "partition": "valid_interior",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 ((n & (n - 1)) === 0)",
+      "input": 1025,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_2_pow_30_boundary",
+      "partition": "valid_boundary_32bit",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (ToInt32 bitwise &)",
+      "input": 1073741823,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_2_pow_30_signed_int32_max_power",
+      "partition": "valid_boundary_32bit",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (ToInt32 bitwise &)",
+      "input": 1073741824,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "above_2_pow_30_boundary",
+      "partition": "valid_boundary_32bit",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (ToInt32 bitwise &)",
+      "input": 1073741825,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "below_2_pow_31_int32_max",
+      "partition": "valid_boundary_32bit",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (ToInt32 bitwise &)",
+      "input": 2147483647,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "at_2_pow_31_toint32_sign_boundary",
+      "partition": "valid_boundary_32bit",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (ToInt32 bitwise &)",
+      "input": 2147483648,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "above_2_pow_31_boundary",
+      "partition": "valid_boundary_32bit",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (ToInt32 bitwise &)",
+      "input": 2147483649,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "unsupported_partitions": [
+    {
+      "name": "non_integer_float",
+      "partition": "explicitly_unsupported",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:25-26 (no Number.isInteger guard; undefined)",
+      "input_example": 1.5
+    },
+    {
+      "name": "non_number_string",
+      "partition": "explicitly_unsupported",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:25-26 (no typeof guard; undefined)",
+      "input_example": "4"
+    },
+    {
+      "name": "above_32bit_integer_wrap",
+      "partition": "explicitly_unsupported",
+      "source_line": "Bit-Manipulation/IsPowerOfTwo.js:26 (ToInt32 truncates >= 2^32; undefined)",
+      "input_example": 4294967296
+    }
+  ],
+  "native_checks": [
+    {
+      "name": "focused_vitest_regression",
+      "command": "npm test -- Bit-Manipulation/test/IsPowerOfTwo.test.js",
+      "exit_code": 0,
+      "test_files_passed": 1,
+      "tests_passed": 20
+    },
+    {
+      "name": "repository_vitest_suite",
+      "command": "npm test",
+      "exit_code": 0,
+      "test_files_passed": 346,
+      "tests_passed": 11985
+    },
+    {
+      "name": "prettier_check_style",
+      "command": "npm run check-style",
+      "exit_code": 0
+    }
+  ],
+  "overall_passed": true
+}
