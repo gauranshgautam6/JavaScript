@@ -1,0 +1,357 @@
+{
+  "task": "R50-T023",
+  "target": "Dynamic-Programming/RodCutting.js",
+  "symbol": "rodCut",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "vitest": "vitest/1.2.1 darwin-arm64 node-v26.13.1",
+    "prettier": "3.0.3"
+  },
+  "baseline_defect": {
+    "minimal_repro": {
+      "prices": [0],
+      "n": 1
+    },
+    "expected": 0,
+    "baseline_actual": "5e-324 (Number.MIN_VALUE)",
+    "fixed_line": "Dynamic-Programming/RodCutting.js:11 (-Infinity instead of Number.MIN_VALUE)"
+  },
+  "cross_checks": [
+    {
+      "name": "smallest_valid_n0",
+      "source_line": "Dynamic-Programming/RodCutting.js:7-8 (memo[0] = 0)",
+      "input": {
+        "prices": [],
+        "n": 0
+      },
+      "expected": 0,
+      "oracle_expected": 0,
+      "actual": 0,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "minimal_zero_price_n1",
+      "source_line": "Dynamic-Programming/RodCutting.js:11 (maxVal = -Infinity)",
+      "input": {
+        "prices": [0],
+        "n": 1
+      },
+      "expected": 0,
+      "oracle_expected": 0,
+      "actual": 0,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "single_positive_n1",
+      "source_line": "Dynamic-Programming/RodCutting.js:6,10-16",
+      "input": {
+        "prices": [3],
+        "n": 1
+      },
+      "expected": 3,
+      "oracle_expected": 3,
+      "actual": 3,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "all_zero_n2",
+      "source_line": "Dynamic-Programming/RodCutting.js:11",
+      "input": {
+        "prices": [0, 0],
+        "n": 2
+      },
+      "expected": 0,
+      "oracle_expected": 0,
+      "actual": 0,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "zero_prefix_n2",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [0, 5],
+        "n": 2
+      },
+      "expected": 5,
+      "oracle_expected": 5,
+      "actual": 5,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "two_cuts_beat_whole_n2",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [2, 3],
+        "n": 2
+      },
+      "expected": 4,
+      "oracle_expected": 4,
+      "actual": 4,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "whole_beats_cuts_n2",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 5],
+        "n": 2
+      },
+      "expected": 5,
+      "oracle_expected": 5,
+      "actual": 5,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "fixture_case3_n3",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 2, 1],
+        "n": 3
+      },
+      "expected": 3,
+      "oracle_expected": 3,
+      "actual": 3,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "all_zero_n3",
+      "source_line": "Dynamic-Programming/RodCutting.js:11",
+      "input": {
+        "prices": [0, 0, 0],
+        "n": 3
+      },
+      "expected": 0,
+      "oracle_expected": 0,
+      "actual": 0,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "mixed_n3_a",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [2, 5, 7],
+        "n": 3
+      },
+      "expected": 7,
+      "oracle_expected": 7,
+      "actual": 7,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "mixed_n3_b",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 5, 8],
+        "n": 3
+      },
+      "expected": 8,
+      "oracle_expected": 8,
+      "actual": 8,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "mixed_n3_c",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [3, 5, 8],
+        "n": 3
+      },
+      "expected": 9,
+      "oracle_expected": 9,
+      "actual": 9,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "zero_prefix_n4",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [0, 2, 4, 5],
+        "n": 4
+      },
+      "expected": 5,
+      "oracle_expected": 5,
+      "actual": 5,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "classic_n4",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 5, 8, 9],
+        "n": 4
+      },
+      "expected": 10,
+      "oracle_expected": 10,
+      "actual": 10,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "mixed_n4",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [2, 3, 7, 8],
+        "n": 4
+      },
+      "expected": 9,
+      "oracle_expected": 9,
+      "actual": 9,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "decreasing_n4",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [5, 4, 3, 2],
+        "n": 4
+      },
+      "expected": 20,
+      "oracle_expected": 20,
+      "actual": 20,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "flat_ones_n4",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 1, 1, 1],
+        "n": 4
+      },
+      "expected": 4,
+      "oracle_expected": 4,
+      "actual": 4,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "all_zero_n5",
+      "source_line": "Dynamic-Programming/RodCutting.js:11",
+      "input": {
+        "prices": [0, 0, 0, 0, 0],
+        "n": 5
+      },
+      "expected": 0,
+      "oracle_expected": 0,
+      "actual": 0,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "fixture_case4_n5",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [5, 4, 3, 2, 1],
+        "n": 5
+      },
+      "expected": 25,
+      "oracle_expected": 25,
+      "actual": 25,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_n5_a",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 5, 8, 9, 10],
+        "n": 5
+      },
+      "expected": 13,
+      "oracle_expected": 13,
+      "actual": 13,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_n5_b",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [2, 5, 7, 8, 10],
+        "n": 5
+      },
+      "expected": 12,
+      "oracle_expected": 12,
+      "actual": 12,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_n5_c",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 3, 8, 9, 11],
+        "n": 5
+      },
+      "expected": 11,
+      "oracle_expected": 11,
+      "actual": 11,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "fixture_case2_n8",
+      "source_line": "Dynamic-Programming/RodCutting.js:10-16",
+      "input": {
+        "prices": [1, 5, 4, 2, 1, 11, 19, 12],
+        "n": 8
+      },
+      "expected": 20,
+      "oracle_expected": 20,
+      "actual": 20,
+      "input_unmutated": true,
+      "passed": true
+    },
+    {
+      "name": "fixture_case1_n8",
+      "source_line": "Dynamic-Programming/RodCutting.js:6,10-16",
+      "input": {
+        "prices": [1, 5, 8, 9, 10, 17, 17, 20],
+        "n": 8
+      },
+      "expected": 22,
+      "oracle_expected": 22,
+      "actual": 22,
+      "input_unmutated": true,
+      "passed": true
+    }
+  ],
+  "native_checks": [
+    {
+      "name": "focused_vitest_regression",
+      "command": "npm test -- Dynamic-Programming/tests/RodCutting.test.js",
+      "exit_code": 0,
+      "test_files_passed": 1,
+      "tests_passed": 28
+    },
+    {
+      "name": "repository_vitest_suite",
+      "command": "npm test",
+      "exit_code": 0,
+      "test_files_passed": 346,
+      "tests_passed": 11993
+    },
+    {
+      "name": "prettier_check_style",
+      "command": "npm run check-style",
+      "exit_code": 0
+    }
+  ],
+  "overall_passed": true
+}

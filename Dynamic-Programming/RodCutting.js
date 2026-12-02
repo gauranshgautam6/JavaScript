@@ -8,7 +8,7 @@ export function rodCut(prices, n) {
   memo[0] = 0
 
   for (let i = 1; i <= n; i++) {
-    let maxVal = Number.MIN_VALUE
+    let maxVal = -Infinity
     for (let j = 0; j < i; j++) {
       maxVal = Math.max(maxVal, prices[j] + memo[i - j - 1])
     }
